@@ -1,41 +1,40 @@
 class Qrscan < Formula
   desc "Read QR codes and barcodes from local images"
   homepage "https://qrcode-ai.com/"
-  version "0.12.3"
-  license "MIT"
+  license all_of: ["MIT", "Apache-2.0"]
 
   on_macos do
     on_arm do
-      url "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.12.3/qrcode-barcode-scanner-cli-0.12.3-aarch64-apple-darwin.tar.gz"
-      sha256 "107c45facc2aae95c745076a88e09f5ad3ad6eef1d6cbff7de8e0e93495cd361"
+      url "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.13.0/qrcode-barcode-scanner-cli-0.13.0-aarch64-apple-darwin.tar.gz"
+      sha256 "82467e7cde4b5fdc447075e5a143f2bcb042d5450f36e220de0778b9d968610b"
     end
 
     on_intel do
-      url "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.12.3/qrcode-barcode-scanner-cli-0.12.3-x86_64-apple-darwin.tar.gz"
-      sha256 "9677ce490b534cf301a256c5b57bb9868ea708463ce3c052197162b9d14162df"
+      url "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.13.0/qrcode-barcode-scanner-cli-0.13.0-x86_64-apple-darwin.tar.gz"
+      sha256 "0f4ec7a3a1a84d14127a2dae34d48967f24c73640cd5877de41b3ccb464dfa4e"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.12.3/qrcode-barcode-scanner-cli-0.12.3-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "34b395dcd8a845acec2808a5b5734d8f7fa9004cea1e3b1a213c5e0a52c33998"
+      url "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.13.0/qrcode-barcode-scanner-cli-0.13.0-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "3b25bb544b3f444c45720b60fd4bdd87c5652cc39e21a4383f9da6bdb602daea"
     end
 
     on_intel do
-      url "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.12.3/qrcode-barcode-scanner-cli-0.12.3-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "c4d8126e84bb295b895f14b9050de6a1a670a6623cc1bd8fd62199647a7c9a03"
+      url "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.13.0/qrcode-barcode-scanner-cli-0.13.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "97faaccc9ab0bdca5059c285538debfa41ca8bdaf92acc146efd138b35411265"
     end
   end
 
   resource "mixed-scan-fixture" do
-    url "https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/0fe9f1c52ace92fc9eee086ee62adbae98a4abd3/fixtures/symbology/mixed-code128-qr.png"
+    url "https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/fd5df49c1a10168c867a337c5834b57b718274f0/fixtures/symbology/mixed-code128-qr.png"
     sha256 "c636e8d56df483ff1ec06dbe9b5bcba226c579f8fc1c3d10c4ccf4e100762ec8"
   end
 
   def install
     bin.install "qrscan"
-    pkgshare.install "LICENSE", "LICENSE-APACHE-2.0", "LICENSING.md", "THIRD-PARTY.md",
+    pkgshare.install "LICENSE", "LICENSE-APACHE-2.0", "LICENSING.md", "NOTICE", "THIRD-PARTY.md",
                      "THIRD-PARTY-LICENSES.txt", "COPYRIGHT-rust-std.html", "SOURCE.md", "build-info.json"
   end
 
