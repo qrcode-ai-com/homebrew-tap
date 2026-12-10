@@ -34,7 +34,7 @@ jobs:
       HOMEBREW_NO_ANALYTICS: "1"
       HOMEBREW_NO_AUTO_UPDATE: "1"
       CONTRACT_REPOSITORY: qrcode-ai-com/qrcode-barcode-scanner
-      CONTRACT_COMMIT: de3fa34764e891d167ebc55d01f3761d1289050a
+      CONTRACT_COMMIT: fd5df49c1a10168c867a337c5834b57b718274f0
     steps:
       # This action checks out the exact workflow commit as a registered tap.
       - name: Set up Homebrew and check out the tap
@@ -91,7 +91,7 @@ jobs:
           binary="$prefix/bin/qrscan"
           "$binary" --version | tee "$receipt/version.txt"
           file "$binary" | tee "$receipt/binary.txt"
-          for notice in LICENSE LICENSE-APACHE-2.0 LICENSING.md THIRD-PARTY.md \
+          for notice in LICENSE LICENSE-APACHE-2.0 LICENSING.md NOTICE THIRD-PARTY.md \
             THIRD-PARTY-LICENSES.txt COPYRIGHT-rust-std.html SOURCE.md build-info.json; do
             test -s "$prefix/share/qrscan/$notice"
           done
