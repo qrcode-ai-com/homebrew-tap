@@ -84,7 +84,12 @@ jobs:
             .formulae | length == 1 and
             (.[0].urls.stable.url | endswith($suffix))
           ' "$receipt/formula.json"
+          # A release of another package of the scanner repository must never look like a new qrscan.
+          brew livecheck --formula --json "$formula" > "$receipt/livecheck.json"
+          jq -e '.[0].version.latest | test("^[0-9]+[.][0-9]+[.][0-9]+$")' "$receipt/livecheck.json"
           brew install --formula "$formula" 2>&1 | tee "$receipt/install.log"
+          # The test image is no part of the installation.
+          if grep -F mixed-scan-fixture "$receipt/install.log"; then exit 1; fi
           brew test --verbose "$formula" 2>&1 | tee "$receipt/test.log"
 
           prefix="$(brew --prefix "$formula")"

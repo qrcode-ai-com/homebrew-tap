@@ -1,7 +1,12 @@
 class Qrscan < Formula
   desc "Read QR codes and barcodes from local images"
-  homepage "https://qrcode-ai.com/"
+  homepage "https://qrcode-ai.com/en-US/qr-code-scanner/cli"
   license all_of: ["MIT", "Apache-2.0"]
+
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
 
   on_macos do
     on_arm do
@@ -27,7 +32,7 @@ class Qrscan < Formula
     end
   end
 
-  resource "mixed-scan-fixture" do
+  resource "mixed-scan-fixture", :test do
     url "https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/fd5df49c1a10168c867a337c5834b57b718274f0/fixtures/symbology/mixed-code128-qr.png"
     sha256 "c636e8d56df483ff1ec06dbe9b5bcba226c579f8fc1c3d10c4ccf4e100762ec8"
   end
