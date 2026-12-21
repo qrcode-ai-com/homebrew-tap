@@ -84,9 +84,6 @@ jobs:
             .formulae | length == 1 and
             (.[0].urls.stable.url | endswith($suffix))
           ' "$receipt/formula.json"
-          # A release of another package of the scanner repository must never look like a new qrscan.
-          brew livecheck --formula --json "$formula" > "$receipt/livecheck.json"
-          jq -e '.[0].version.latest | test("^[0-9]+[.][0-9]+[.][0-9]+$")' "$receipt/livecheck.json"
           brew install --formula "$formula" 2>&1 | tee "$receipt/install.log"
           # The test image is no part of the installation.
           if grep -F mixed-scan-fixture "$receipt/install.log"; then exit 1; fi
@@ -123,6 +120,20 @@ jobs:
             --uninstall "brew uninstall $formula" \
             --receipt "$acceptance"
           python3 "$RUNNER_TEMP/contract/scripts/destination-acceptance.py" check "$acceptance"
+
+      # After the installation, which runs as a visitor's does: livecheck turns the developer mode
+      # of Homebrew on, and asks the GitHub API, whose anonymous quota the runners share.
+      - name: Find the latest scanner release
+        shell: bash
+        env:
+          HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
+          TAP_NAME: ${{ steps.brew.outputs.tap-name }}
+        run: |
+          set -euo pipefail
+          found="$RUNNER_TEMP/qrscan-receipt/livecheck.json"
+          brew livecheck --formula --json "$TAP_NAME/qrscan" > "$found" || { cat "$found"; exit 1; }
+          # A release of another package of the scanner repository must never look like a new qrscan.
+          jq -e '.[0].version.latest | test("^[0-9]+[.][0-9]+[.][0-9]+$")' "$found"
 
       - name: Retain installation and scan receipts
         if: ${{ !cancelled() }}
