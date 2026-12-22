@@ -15,7 +15,7 @@
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan
-curl -fL -o label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/mixed-code128-qr.png
+curl -fL -o label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
 qrscan label.png | jq -r '.detections[] | "\(.symbology) \(.content.text)"'
 ```
 

@@ -10,30 +10,30 @@ class Qrscan < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.0/qrcode-barcode-scanner-cli-0.14.0-aarch64-apple-darwin.tar.gz"
-      sha256 "702b4eb44d7eaa09fa7edb77e4b325942b0958317e47f19700b434525e09d200"
+      url "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.1/qrcode-barcode-scanner-cli-0.14.1-aarch64-apple-darwin.tar.gz"
+      sha256 "ec703aaa640e5ed0c20f9d7e5ae6c838dd19ab2ca3a451d2bc3094e2a5b7f38c"
     end
 
     on_intel do
-      url "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.0/qrcode-barcode-scanner-cli-0.14.0-x86_64-apple-darwin.tar.gz"
-      sha256 "fe0f37870a83d3ecdf1ef8e2569cf009160fc2d0edea3764bef84e548a22c95c"
+      url "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.1/qrcode-barcode-scanner-cli-0.14.1-x86_64-apple-darwin.tar.gz"
+      sha256 "3d3737b6c60e5dfecda1cce8d70086024f7f2468f61388150d54aadc4f21bca9"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.0/qrcode-barcode-scanner-cli-0.14.0-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "e491f655847890100e7ea4f163d3051763774ad5e9221ee1894c6b2e0f64500b"
+      url "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.1/qrcode-barcode-scanner-cli-0.14.1-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "eef1c4304606d514175b78db99c20181ca45a90af8eb480956e52cf50f3b52d4"
     end
 
     on_intel do
-      url "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.0/qrcode-barcode-scanner-cli-0.14.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "009bb8400c5bf9838794d221c139da22663a6478ad4316e6021fcea689eaaacb"
+      url "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.1/qrcode-barcode-scanner-cli-0.14.1-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "d462930655c196faaa218048f84ede3a805adab49bc434e77b199f50d775e875"
     end
   end
 
   resource "mixed-scan-fixture", :test do
-    url "https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/2cf442052d9c0da247a7e80f6f87db4a28c0314a/fixtures/symbology/mixed-code128-qr.png"
+    url "https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/9c880467ba37e8e412cfe37b1b14d7f9f5bf4d6a/fixtures/symbology/mixed-code128-qr.png"
     sha256 "c636e8d56df483ff1ec06dbe9b5bcba226c579f8fc1c3d10c4ccf4e100762ec8"
   end
 
