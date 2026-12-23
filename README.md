@@ -145,6 +145,8 @@ To read one code without installing anything, open the [QR code scanner](https:/
 
 To make your own test label, create a code with the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). A [QR code for a link](https://qrcode-ai.com/en-US/qr-code-generator/link) and a [Code 128 barcode](https://qrcode-ai.com/en-US/barcode-generator/code-128) are good first tests: scan them and compare the text with what you typed.
 
+This tap is published by [QR Code AI](https://qrcode-ai.com/en-US), where you can also design a QR code and follow its scans.
+
 ## The same scanner elsewhere
 
 Homebrew is one of the channels that install `qrscan`. Each one installs the same command:
