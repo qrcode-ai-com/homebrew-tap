@@ -15,18 +15,34 @@
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan
-curl -fLO https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
-qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+curl -fLO https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+qrscan --budget-ms 0 market.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
-The parcel carries a QR code and a Code 128 barcode, and one scan returns both:
+This photo of a market table holds five codes, in five formats. One scan returns them all:
 
 ```text
-["qr_code","https://qrc-ai.com/76xMa"]
-["code128","STOCK-4827"]
+["qr_code","https://qrcode-ai.com"]
+["data_matrix","CRATE-07"]
+["aztec","PAID 14.50"]
+["ean13","2400612002405"]
+["code128","48120612"]
 ```
 
-The photo stays on your computer. `qrscan parcel.jpg` alone prints the full JSON report, with the place of each code in the picture. `qrscan --pretty parcel.jpg` prints a short summary for a person. The options `-a` and `-c` of `jq` keep each result on one line and escape any control character a code may hold.
+The photo stays on your computer. `qrscan market.jpg` alone prints the full JSON report, with the place of each code in the picture. `qrscan --pretty market.jpg` prints a short summary for a person. The options `-a` and `-c` of `jq` keep each result on one line and escape any control character a code may hold.
+
+<p align="center">
+  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-dark.jpg?v=c7f0a8f02ed0">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A leaf green market table with limes, basil and a receipt, next to the five codes one scan reads in it: a QR code, a Data Matrix, an Aztec code, an EAN-13 and a Code 128 barcode, each with its text" width="100%">
+    </picture>
+  </a>
+</p>
+
+## More pictures to try
+
+A shipping label often carries two codes, one for a phone and one for the warehouse:
 
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">
@@ -37,28 +53,17 @@ The photo stays on your computer. `qrscan parcel.jpg` alone prints the full JSON
   </a>
 </p>
 
-## More pictures to try
-
-One picture can hold many codes. This market table holds five, in five formats:
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg" alt="A leaf green market table seen from above with limes, basil, asparagus, a lettuce and a radish around five codes: a barcode on a lime sticker, a QR code on a pesto tag, a Data Matrix on a red basil card, and a second barcode and an Aztec code on a receipt" width="100%">
-</p>
-
 ```sh
-curl -fLO https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
-qrscan --budget-ms 0 market.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+curl -fLO https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
 ```text
-["qr_code","https://qrcode-ai.com"]
-["data_matrix","CRATE-07"]
-["aztec","PAID 14.50"]
-["ean13","2400612002405"]
-["code128","48120612"]
+["qr_code","https://qrc-ai.com/76xMa"]
+["code128","STOCK-4827"]
 ```
 
-`--budget-ms 0` removes the time limit of a scan, which helps with a picture full of codes. For sharp pictures, `--profile fast` answers sooner.
+In the first command, `--budget-ms 0` removes the time limit of a scan, which helps with a picture full of codes. For sharp pictures, `--profile fast` answers sooner.
 
 A picture without a code returns an empty list, `"detections":[]`. A script can rely on the exit code:
 
@@ -104,7 +109,7 @@ brew "qrcode-ai-com/tap/qrscan", trusted: true
 | `Refusing to load formula … from untrusted tap` | Install with the full name, `brew install qrcode-ai-com/tap/qrscan`, or run `brew trust --formula qrcode-ai-com/tap/qrscan`. Homebrew asks this of every tap that is not its own: see [Tap Trust](https://docs.brew.sh/Tap-Trust). |
 | An error that names `:test` while Homebrew loads the formula | Run `brew update`. The formula needs Homebrew 7.0.9 or later. |
 | `No developer tools installed`, on Linux | Install the build tools of your system first: see the [Linux requirements](https://docs.brew.sh/Homebrew-on-Linux#requirements) of Homebrew. |
-| `jq: command not found` | Run `brew install jq`, or use `qrscan --pretty parcel.jpg`. |
+| `jq: command not found` | Run `brew install jq`, or use `qrscan --pretty market.jpg`. |
 | `"detections":[]` for a picture that shows a code | Crop closer, use a sharper photo, and read [why a code does not scan](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning). |
 
 Report a scanning problem in the [scanner repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues), and a Homebrew problem [in this one](https://github.com/qrcode-ai-com/homebrew-tap/issues).
