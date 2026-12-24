@@ -10,25 +10,25 @@ class Qrscan < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.1/qrcode-barcode-scanner-cli-0.14.1-aarch64-apple-darwin.tar.gz"
-      sha256 "ec703aaa640e5ed0c20f9d7e5ae6c838dd19ab2ca3a451d2bc3094e2a5b7f38c"
+      url "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.2/qrcode-barcode-scanner-cli-0.14.2-aarch64-apple-darwin.tar.gz"
+      sha256 "ba5b70289e817dc534920c8f3bb76752457c9a223f6314976e461139883e6c16"
     end
 
     on_intel do
-      url "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.1/qrcode-barcode-scanner-cli-0.14.1-x86_64-apple-darwin.tar.gz"
-      sha256 "3d3737b6c60e5dfecda1cce8d70086024f7f2468f61388150d54aadc4f21bca9"
+      url "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.2/qrcode-barcode-scanner-cli-0.14.2-x86_64-apple-darwin.tar.gz"
+      sha256 "c81c0d2917271ee93faf1b386b326929782cc3537c26ce8fa3a73dfa9b3aa007"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.1/qrcode-barcode-scanner-cli-0.14.1-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "eef1c4304606d514175b78db99c20181ca45a90af8eb480956e52cf50f3b52d4"
+      url "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.2/qrcode-barcode-scanner-cli-0.14.2-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "9a8b93732e1ec3f401e4db0ff61c61b7146e8d80d2c46eeafd524372f7673fd7"
     end
 
     on_intel do
-      url "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.1/qrcode-barcode-scanner-cli-0.14.1-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "d462930655c196faaa218048f84ede3a805adab49bc434e77b199f50d775e875"
+      url "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.2/qrcode-barcode-scanner-cli-0.14.2-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "e05d791f4671bc94793cb7549f4b985d2baede57fd6adcb6e2c6141212de6dc6"
     end
   end
 
