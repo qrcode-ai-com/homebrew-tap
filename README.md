@@ -14,7 +14,7 @@
 ## Install and scan an image
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan
+brew install qrcode-ai-com/tap/qrscan jq
 curl -fLO https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
 qrscan --budget-ms 0 market.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
@@ -86,15 +86,21 @@ The [command line tutorial](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scan
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->
 
-## Update, test or remove it
+## Update or remove it
+
+Update it:
 
 ```sh
 brew upgrade qrscan
-brew test qrcode-ai-com/tap/qrscan
+```
+
+Remove it:
+
+```sh
 brew uninstall qrscan
 ```
 
-`brew test` scans a test label in the `fast`, `frame` and `full` profiles. The [tap workflow](https://github.com/qrcode-ai-com/homebrew-tap/actions/workflows/homebrew.yml) installs the formula, scans the same label and removes the program on macOS and Linux, on both processors. The formula pins the SHA-256 of each archive of the [scanner release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases), and the [changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md) says what each version changes.
+`brew test qrcode-ai-com/tap/qrscan` scans a test label in the `fast`, `frame` and `full` profiles. The [tap workflow](https://github.com/qrcode-ai-com/homebrew-tap/actions/workflows/homebrew.yml) installs the formula, scans the same label and removes the program on macOS and Linux, on both processors. The formula pins the SHA-256 of each archive of the [scanner release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases), and the [changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md) says what each version changes.
 
 In a `Brewfile`, trust this one formula and leave the rest of the tap out:
 
@@ -133,7 +139,7 @@ come back in one report, each with its format and its decoded value.
 | QR | QR Code, Micro QR, rectangular Micro QR (rMQR) |
 | Matrix and stacked | Data Matrix, Aztec, PDF417, MaxiCode |
 | Retail | EAN-13, EAN-8, UPC-A, UPC-E |
-| Other linear | Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded, Telepen |
+| Other linear | Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen |
 
 The engine's [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) section states the known limits.
 
