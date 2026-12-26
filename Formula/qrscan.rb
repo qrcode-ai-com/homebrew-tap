@@ -1,7 +1,7 @@
 class Qrscan < Formula
   desc "Read QR codes and barcodes from local images"
   homepage "https://qrcode-ai.com/en-US/qr-code-scanner/cli"
-  license all_of: ["MIT", "Apache-2.0"]
+  license all_of: ["MIT", "Apache-2.0", "ISC"]
 
   livecheck do
     url :stable
@@ -10,25 +10,25 @@ class Qrscan < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.2/qrcode-barcode-scanner-cli-0.14.2-aarch64-apple-darwin.tar.gz"
-      sha256 "ba5b70289e817dc534920c8f3bb76752457c9a223f6314976e461139883e6c16"
+      url "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.15.0/qrcode-barcode-scanner-cli-0.15.0-aarch64-apple-darwin.tar.gz"
+      sha256 "3ab422ae8dc89148dfea0bfea6811406e42972c45f2af099ee0fa92fbc077d57"
     end
 
     on_intel do
-      url "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.2/qrcode-barcode-scanner-cli-0.14.2-x86_64-apple-darwin.tar.gz"
-      sha256 "c81c0d2917271ee93faf1b386b326929782cc3537c26ce8fa3a73dfa9b3aa007"
+      url "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.15.0/qrcode-barcode-scanner-cli-0.15.0-x86_64-apple-darwin.tar.gz"
+      sha256 "3dd38bc0bf9431bc26ec2185950a7c3d0841cc98e4b38cf077853b37228c0990"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.2/qrcode-barcode-scanner-cli-0.14.2-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "9a8b93732e1ec3f401e4db0ff61c61b7146e8d80d2c46eeafd524372f7673fd7"
+      url "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.15.0/qrcode-barcode-scanner-cli-0.15.0-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "eb2b2fb096125c97ac1aca24c8bd7321d458388e121c6d8d23171ab2014be968"
     end
 
     on_intel do
-      url "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.2/qrcode-barcode-scanner-cli-0.14.2-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "e05d791f4671bc94793cb7549f4b985d2baede57fd6adcb6e2c6141212de6dc6"
+      url "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.15.0/qrcode-barcode-scanner-cli-0.15.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "f9d4b6c0bdf707cf36b7949f1c410238a5fdf03ba9be90752a130a0bee1dc692"
     end
   end
 

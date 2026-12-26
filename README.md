@@ -14,22 +14,24 @@
 ## Install and scan an image
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan jq
+brew install qrcode-ai-com/tap/qrscan
 curl -fLO https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
-qrscan --budget-ms 0 market.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan market.jpg --plain --budget-ms 0
 ```
 
 This photo of a market table holds five codes, in five formats. One scan returns them all:
 
 ```text
-["qr_code","https://qrcode-ai.com"]
-["data_matrix","CRATE-07"]
-["aztec","PAID 14.50"]
-["ean13","2400612002405"]
-["code128","48120612"]
+qr_code	https://qrcode-ai.com
+data_matrix	CRATE-07
+aztec	PAID 14.50
+ean13	2400612002405
+code128	48120612
 ```
 
-The photo stays on your computer. `qrscan market.jpg` alone prints the full JSON report, with the place of each code in the picture. `qrscan --pretty market.jpg` prints a short summary for a person. The options `-a` and `-c` of `jq` keep each result on one line and escape any control character a code may hold.
+`--plain` prints one line for each code: its format, a tab and its text. It escapes any control character a code may hold. The photo stays on your computer.
+
+Without `--plain`, `qrscan market.jpg` prints the whole report as JSON, with the place of each code in the picture. `qrscan --pretty market.jpg` prints a short summary for a person.
 
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">
@@ -55,17 +57,17 @@ A shipping label often carries two codes, one for a phone and one for the wareho
 
 ```sh
 curl -fLO https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
-qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan parcel.jpg --plain
 ```
 
 ```text
-["qr_code","https://qrc-ai.com/76xMa"]
-["code128","STOCK-4827"]
+qr_code	https://qrc-ai.com/76xMa
+code128	STOCK-4827
 ```
 
 In the first command, `--budget-ms 0` removes the time limit of a scan, which helps with a picture full of codes. For sharp pictures, `--profile fast` answers sooner.
 
-A picture without a code returns an empty list, `"detections":[]`. A script can rely on the exit code:
+For a picture without a code, `--plain` says `no code found`, and the report holds an empty list, `"detections":[]`. A script can rely on the exit code:
 
 | Exit code | Meaning |
 |---|---|
@@ -115,7 +117,7 @@ brew "qrcode-ai-com/tap/qrscan", trusted: true
 | `Refusing to load formula … from untrusted tap` | Install with the full name, `brew install qrcode-ai-com/tap/qrscan`, or run `brew trust --formula qrcode-ai-com/tap/qrscan`. Homebrew asks this of every tap that is not its own: see [Tap Trust](https://docs.brew.sh/Tap-Trust). |
 | An error that names `:test` while Homebrew loads the formula | Run `brew update`. The formula needs Homebrew 7.0.9 or later. |
 | `No developer tools installed`, on Linux | Install the build tools of your system first: see the [Linux requirements](https://docs.brew.sh/Homebrew-on-Linux#requirements) of Homebrew. |
-| `jq: command not found` | Run `brew install jq`, or use `qrscan --pretty market.jpg`. |
+| `unexpected argument '--plain'` | The program is older than 0.15.0. Run `brew upgrade qrscan`. |
 | `"detections":[]` for a picture that shows a code | Crop closer, use a sharper photo, and read [why a code does not scan](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning). |
 
 Report a scanning problem in the [scanner repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues), and a Homebrew problem [in this one](https://github.com/qrcode-ai-com/homebrew-tap/issues).
@@ -230,4 +232,4 @@ Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product o
 
 The files of this tap use the [MIT License](LICENSE). Copyright Thibaut Mélen & Nicolas Cella, QR Code AI and SuperNovae Studio.
 
-The scanner itself is licensed `MIT AND Apache-2.0`: MIT for the project's own code, Apache-2.0 for the GS1 tables and the reader code it retains. The [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) explains it. The formula installs the license texts, the GS1 `NOTICE` and the third-party notices in `share/qrscan`.
+The scanner itself is licensed `MIT AND Apache-2.0 AND ISC`: MIT for the project's own code, Apache-2.0 for the GS1 tables and the reader code derived from rxing, ISC for the parts of the QR code search that come from quirc. The [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) explains it. The formula installs the license texts, the GS1 `NOTICE` and the third-party notices in `share/qrscan`.
